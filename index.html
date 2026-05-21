@@ -373,7 +373,7 @@
     segs.filter(s=>!s.front).forEach(s => f.push(`<path d="${toPath(s.pts)}" stroke="${strandA}" stroke-width="${strokeW}" stroke-linecap="round" fill="none" opacity="0.55"/>`));
     segs.filter(s=>s.front).forEach(s => {
       const d = toPath(s.pts);
-      if (drawHalo) f.push(`<path d="${d}" stroke="${haloColor}" stroke-width="${haloW}" stroke-linecap="round" fill="none"/>`);
+      if (drawHalo) f.push(`<path d="${d}" stroke="${haloColor}" stroke-width="${haloW}" stroke-linecap="butt" fill="none"/>`);
       f.push(`<path d="${d}" stroke="${strandA}" stroke-width="${strokeW}" stroke-linecap="round" fill="none"/>`);
     });
     target.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" fill="none">${f.join('')}</svg>`;
