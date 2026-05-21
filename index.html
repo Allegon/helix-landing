@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>HAVIT Helix · Agentic orchestration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="HAVIT Helix — agentic orchestration platform. Coming Q2 2026.">
+<meta property="og:title" content="HAVIT Helix">
+<meta property="og:description" content="Agentic orchestration. Something is coming.">
+<meta property="og:type" content="website">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,200;6..72,300;6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --bg: #0E0E0E;
+    --bg-2: #161616;
+    --border: #2A2A2A;
+    --border-strong: #383838;
+    --text: #ECEAE3;
+    --text-2: #A8A39B;
+    --text-3: #6E6A63;
+    --accent: #6BA8FF;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  html { background: var(--bg); }
+  body{
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ===================== Subtle bg grid + radial wash ===================== */
+  .ambient{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(107,168,255,0.08), transparent 50%),
+      radial-gradient(ellipse at 70% 70%, rgba(255,255,255,0.025), transparent 60%);
+  }
+  .grid-bg{
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 80px 80px;
+    background-position: center;
+    mask-image: radial-gradient(ellipse at center, black 0%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 85%);
+  }
+
+  /* ===================== Header ===================== */
+  header{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(rgba(14,14,14,0.7), transparent);
+    backdrop-filter: blur(8px);
+  }
+  .logo{
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 300;
+    font-size: 19px;
+    letter-spacing: -0.015em;
+    line-height: 1;
+    color: var(--text);
+  }
+  .logo .pre{ color: var(--text-2); }
+  .logo .div{ width: 1px; height: 22px; background: currentColor; opacity: 0.22; }
+  .logo .helix-mini{ width: 26px; height: 36px; display: flex; align-items: center; justify-content: center; }
+  .nav-actions{ display: flex; gap: 8px; align-items: center; }
+  .nav-link{
+    color: var(--text-2);
+    font-size: 13.5px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    transition: color 160ms, background 160ms;
+  }
+  .nav-link:hover{ color: var(--text); background: rgba(255,255,255,0.04); }
+  .nav-cta{
+    padding: 8px 16px;
+    background: var(--text);
+    color: #0E0E0E;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 160ms;
+  }
+  .nav-cta:hover{ background: #FFFFFF; }
+
+  /* ===================== Hero ===================== */
+  .hero{
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 120px;
+    padding: 140px 100px 80px;
+    max-width: 1520px;
+    margin: 0 auto;
+  }
+
+  .hero__visual{
+    display: flex; align-items: center; justify-content: center;
+    height: 720px;
+    position: relative;
+  }
+  .hero__visual::before{
+    content: '';
+    position: absolute;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107,168,255,0.15) 0%, transparent 60%);
+    animation: breathe 6s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes breathe { 0%, 100% { opacity: 0.7; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1); } }
+  .hero__visual .helix-big{
+    width: 340px; height: 720px;
+    position: relative; z-index: 1;
+  }
+
+  .hero__copy{ position: relative; }
+  .hero .badge{
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid rgba(107,168,255,0.40);
+    background: rgba(107,168,255,0.08);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--accent);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+  .hero .badge::before{
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(107,168,255,0.55); }
+    70% { box-shadow: 0 0 0 10px rgba(107,168,255,0); }
+  }
+  .hero h1{
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 200;
+    font-size: clamp(72px, 11vw, 168px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin: 0 0 28px;
+    color: var(--text);
+  }
+  .hero h1 em{
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+  .hero .subhead{
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(24px, 2.6vw, 40px);
+    line-height: 1.25;
+    color: var(--text-2);
+    margin-bottom: 56px;
+    max-width: 640px;
+  }
+  .hero .coming{
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 19px;
+    letter-spacing: 0.18em;
+    color: var(--text-3);
+    text-transform: lowercase;
+    animation: fade-breathe 4.5s ease-in-out infinite;
+    margin-bottom: 38px;
+  }
+  @keyframes fade-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+
+  /* Notify form */
+  .notify{
+    display: flex; align-items: stretch; gap: 0;
+    max-width: 540px;
+    border: 1px solid var(--border);
+    background: var(--bg-2);
+    border-radius: 999px;
+    overflow: hidden;
+    transition: border-color 160ms;
+  }
+  .notify:focus-within{ border-color: var(--border-strong); }
+  .notify input{
+    flex: 1;
+    background: transparent;
+    border: 0;
+    padding: 14px 22px;
+    color: var(--text);
+    font: inherit;
+    font-size: 14.5px;
+    outline: none;
+  }
+  .notify input::placeholder{ color: var(--text-3); }
+  .notify button{
+    padding: 0 22px;
+    background: var(--text);
+    color: #0E0E0E;
+    border: 0;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 160ms;
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 4px;
+    border-radius: 999px;
+  }
+  .notify button:hover{ background: #FFFFFF; }
+  .notify button::after{ content: '→'; font-size: 15px; }
+  .notify-ok{ color: var(--accent); font-size: 13px; margin-top: 12px; opacity: 0; transition: opacity 240ms; }
+  .notify-ok.is-visible{ opacity: 1; }
+
+  /* ===================== Footer (very subtle) ===================== */
+  footer{
+    position: relative;
+    z-index: 1;
+    margin-top: 60px;
+    padding: 40px 80px 50px;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-3);
+    font-size: 12.5px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+  footer a{ color: var(--text-2); text-decoration: none; }
+  footer a:hover{ color: var(--text); }
+  footer .meta-right{ display: flex; gap: 24px; }
+
+  /* ===================== Mobile ===================== */
+  @media (max-width: 900px){
+    header{ padding: 22px 24px; }
+    .nav-actions .nav-link{ display: none; }
+    .hero{
+      grid-template-columns: 1fr;
+      padding: 110px 24px 60px;
+      gap: 40px;
+    }
+    .hero__visual{ height: 360px; order: 2; }
+    .hero__visual::before{ width: 280px; height: 280px; }
+    .hero__visual .helix-big{ width: 200px; height: 380px; }
+    .hero__copy{ order: 1; }
+    .hero h1{ font-size: clamp(56px, 14vw, 92px); }
+    .notify{ max-width: 100%; }
+    footer{ padding: 30px 24px; flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient"></div>
+<div class="grid-bg"></div>
+
+<header>
+  <div class="logo">
+    <span class="pre">Helix</span>
+    <span class="helix-mini" id="helixMini"></span>
+    <span class="div"></span>
+    <span>Agents</span>
+  </div>
+  <nav class="nav-actions">
+    <a href="#about" class="nav-link">About</a>
+    <a href="#preview" class="nav-cta">Preview Q2</a>
+  </nav>
+</header>
+
+<main class="hero">
+  <div class="hero__visual">
+    <div class="helix-big" id="helixBig"></div>
+  </div>
+
+  <div class="hero__copy">
+    <span class="badge">Q2 2026</span>
+    <h1>HAVIT<br><em>Helix.</em></h1>
+    <div class="subhead">Agentic orchestration<br>for the rest of HAVIT.</div>
+    <div class="coming">· something is coming ·</div>
+  </div>
+</main>
+
+<footer>
+  <div>© 2026 HAVIT · Helix is a sub-brand of HAVIT</div>
+  <div class="meta-right">
+    <a href="https://havit.cz" target="_blank">havit.cz</a>
+    <span>v0.1 · preview</span>
+  </div>
+</footer>
+
+<script>
+  // ============ Helix builder ============
+  function buildHelix(target, opts) {
+    const {
+      width = 200, height = 400, turns = 3, strokeW = 5, haloW = 11,
+      haloColor = '#0E0E0E', strandA = '#ECEAE3', strandB = '#6BA8FF',
+      rungColor = '#6E6A63', rungW = 1.5, drawRungs = true, drawHalo = true,
+      pad = 0.04, radiusRatio = 0.42,
+    } = opts;
+    const W = width, H = height, cx = W/2;
+    const topY = H * pad, botY = H * (1-pad), usableH = botY - topY;
+    const R = W * radiusRatio, total = turns * 2 * Math.PI, samples = 140;
+    const A = [], B = [];
+    for (let i = 0; i <= samples; i++) {
+      const t = i/samples; const y = topY + usableH*t; const a = t*total;
+      A.push({x: cx + R*Math.cos(a), y, depth: Math.cos(a)});
+      B.push({x: cx + R*Math.cos(a+Math.PI), y, depth: Math.cos(a+Math.PI)});
+    }
+    function toPath(p){
+      if (p.length<2) return '';
+      let d = `M ${p[0].x.toFixed(2)} ${p[0].y.toFixed(2)}`;
+      for (let i = 1; i < p.length; i++){
+        const p0=p[i-1], p1=p[i], pm1=p[i-2]||p0, p2=p[i+1]||p1;
+        const c1x=p0.x+(p1.x-pm1.x)/6, c1y=p0.y+(p1.y-pm1.y)/6;
+        const c2x=p1.x-(p2.x-p0.x)/6, c2y=p1.y-(p2.y-p0.y)/6;
+        d += ` C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;
+      }
+      return d;
+    }
+    const f = [];
+    if (drawRungs){
+      const half = turns*2;
+      for (let i = 1; i < half*2; i++){
+        const t=i/(half*2), a=t*total;
+        const xA=cx+R*Math.cos(a), xB=cx+R*Math.cos(a+Math.PI), y=topY+usableH*t;
+        if (Math.abs(xA-xB) < R*0.6)
+          f.push(`<line x1="${xA.toFixed(2)}" y1="${y.toFixed(2)}" x2="${xB.toFixed(2)}" y2="${y.toFixed(2)}" stroke="${rungColor}" stroke-width="${rungW}" opacity="0.45" stroke-linecap="round"/>`);
+      }
+    }
+    f.push(`<path d="${toPath(B)}" stroke="${strandB}" stroke-width="${strokeW}" stroke-linecap="round" fill="none"/>`);
+    let seg=[], segs=[], lastSign=null;
+    for (let i = 0; i <= samples; i++){
+      const p=A[i]; const sign = p.depth>0?1:-1;
+      if (lastSign!==null && sign!==lastSign){ segs.push({pts:seg, front:lastSign>0}); seg=[seg[seg.length-1]]; }
+      seg.push(p); lastSign=sign;
+    }
+    if (seg.length) segs.push({pts:seg, front:lastSign>0});
+    segs.filter(s=>!s.front).forEach(s => f.push(`<path d="${toPath(s.pts)}" stroke="${strandA}" stroke-width="${strokeW}" stroke-linecap="round" fill="none" opacity="0.55"/>`));
+    segs.filter(s=>s.front).forEach(s => {
+      const d = toPath(s.pts);
+      if (drawHalo) f.push(`<path d="${d}" stroke="${haloColor}" stroke-width="${haloW}" stroke-linecap="round" fill="none"/>`);
+      f.push(`<path d="${d}" stroke="${strandA}" stroke-width="${strokeW}" stroke-linecap="round" fill="none"/>`);
+    });
+    target.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" fill="none">${f.join('')}</svg>`;
+  }
+
+  buildHelix(document.getElementById('helixBig'), {
+    width: 280, height: 700, turns: 5, strokeW: 6, haloW: 14,
+    haloColor: '#0E0E0E', strandA: '#ECEAE3', strandB: '#6BA8FF',
+    rungColor: '#3a3a3a', rungW: 1.2, pad: 0.04
+  });
+  buildHelix(document.getElementById('helixMini'), {
+    width: 26, height: 36, turns: 1.4, strokeW: 2.5, haloW: 6,
+    haloColor: '#0E0E0E', strandA: '#ECEAE3', strandB: '#6BA8FF',
+    rungColor: '#6E6A63', drawRungs: false, pad: 0.08
+  });
+</script>
+</body>
+</html>
